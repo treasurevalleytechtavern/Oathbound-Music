@@ -1,3 +1,4 @@
+import './site-settings.js'
 import {page} from './music.js'
 
 // GitHub serves either a project path or the custom domain root.

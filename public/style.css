@@ -273,3 +273,10 @@ iframe {display:block;width:100%;aspect-ratio:16/9;border:none;background:black}
     margin: 32px auto 18px;
   }
 }
+
+.ob-accent .site-nav a[aria-current="page"],
+.ob-accent .footer-nav a:hover { color: var(--accent); border-color: var(--accent) }
+.ob-accent .footer-rule { background: var(--accent) }
+.site-header .brand img { max-height: 150px; object-fit: contain }
+.site-nav { justify-content: center }
+.ob-accent .tag { color:var(--accent) }
