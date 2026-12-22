@@ -3,7 +3,7 @@ const rpc = 'https://smnvgrxoyqjdaeukvpwm.supabase.co/rest/v1/rpc/oathbound_musi
 const escape = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;')
   .replaceAll('>','&gt;').replaceAll('"','&quot;')
 const url = value => /^https:\/\//i.test(value) || /^\/assets\/[\w.-]+$/.test(value) ? escape(value) : ''
-const path = r => '/' + (r.slug || r.code)
+const path = r => '/' + (r.slug || r.code) + '/'
 const date = r => new Date(r.date+'T12:00Z').toLocaleDateString('en-US',
   {month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})
 const label = r => `<p class="tag">OB / ${r.code} &nbsp; · &nbsp; ${escape(r.kind)} &nbsp; · &nbsp; ${r.phase==='announced'?'Out ':''}<time datetime="${escape(r.releaseAt)}">${date(r)}</time></p>`
@@ -40,7 +40,7 @@ function release(r) {
       <p class="tag">${escape(t.videoType)}</p><h3><a href="https://youtu.be/${escape(t.youtube)}">${escape(t.title)} ↗</a></h3></article>`).join('')}</div></section>`:''}
     ${r.credits?`<p class="credits">${escape(r.credits)}</p>`:''}`
 }
-async function read(route) {
+export async function read(route) {
   const response = await fetch(rpc,{method:'POST',headers:{'Content-Type':'application/json',
     apikey:'sb_publishable_24Vp3t42YMeyFW10hbqRAw_Zysxr42L'},body:JSON.stringify({route}),signal:AbortSignal.timeout(7000)})
   if(!response.ok) throw Error('Feed unavailable')
@@ -74,7 +74,7 @@ export async function page(request, feed=read) {
     ${hidden?'<meta name="robots" content="noindex,nofollow">':`<link rel="canonical" href="${canonical}">`}
     <meta property="og:title" content="${title} | Oathbound"><meta property="og:description" content="${desc}">
     <meta property="og:url" content="${canonical}">
-    ${url(r?.cover)?`<meta property="og:image" content="${new URL(r.cover,origin)}">`:''}
+    ${url(r?.cover)?`<meta property="og:image" content="${new URL(r.cover.startsWith("/assets/")?"/public"+r.cover:r.cover,origin)}">`:''}
     <link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/style.css"></head>
     <body><video class="background-video" autoplay muted loop playsinline aria-hidden="true">
     <source media="(prefers-reduced-motion: no-preference)" src="/assets/oathbound-background-compressed.mp4"></video>
@@ -87,4 +87,3 @@ export async function page(request, feed=read) {
     <main>${status!==200?`<h1>${title}</h1><a href="/">Return to music</a>`:r?release(r):catalog(rows)}</main>
     <footer>© Oathbound &nbsp; / &nbsp; <a href="https://oathboundband.com">Band home ↗</a></footer></body></html>`,{status,headers})
 }
-export default {fetch: request=>page(request)}
