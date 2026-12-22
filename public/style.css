@@ -186,7 +186,8 @@ iframe {display:block;width:100%;aspect-ratio:16/9;border:none;background:black}
 .teaser h1 {font:700 clamp(7rem,22vw,18rem)/1 monospace;letter-spacing:-.07em}
 @media(max-width:720px){
  .site-header {flex-direction:column;gap:12px;padding:14px 0}
- .site-nav a {padding:0 10px}
+ .site-nav {width:100%;gap:2px}
+ .site-nav a {flex:1;padding:0 3px;font-size:.72rem}
  .hero,.grid {grid-template-columns:100%;gap:26px}
  main {padding-top:18px}
  .hero .art {max-width:440px;margin:auto}

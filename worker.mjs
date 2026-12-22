@@ -80,8 +80,10 @@ export async function page(request, feed=read) {
     <source media="(prefers-reduced-motion: no-preference)" src="/assets/oathbound-background-compressed.mp4"></video>
     <div class="background-overlay"></div><header class="site-header">
     <a class="brand" href="https://oathboundband.com"><img src="/assets/oathbound-logo-white.png" alt="Oathbound"></a>
-    <nav class="site-nav"><a href="/" aria-current="page">Music</a><a href="https://tour.oathboundband.com/">Tour</a>
-    <a href="https://tour.oathboundband.com/street-team/">Street Team</a></nav></header>
+    <nav class="site-nav" aria-label="Main navigation">
+    <a href="https://oathboundband.com/">Home</a><a href="/" aria-current="page">Music</a>
+    <a href="https://tour.oathboundband.com/">Tour</a>
+    <a href="https://oathbound.bigcartel.com/">Merch</a></nav></header>
     <main>${status!==200?`<h1>${title}</h1><a href="/">Return to music</a>`:r?release(r):catalog(rows)}</main>
     <footer>© Oathbound &nbsp; / &nbsp; <a href="https://oathboundband.com">Band home ↗</a></footer></body></html>`,{status,headers})
 }
