@@ -85,5 +85,15 @@ export async function page(request, feed=read) {
     <a href="https://tour.oathboundband.com/">Tour</a>
     <a href="https://oathbound.bigcartel.com/">Merch</a></nav></header>
     <main>${status!==200?`<h1>${title}</h1><a href="/">Return to music</a>`:r?release(r):catalog(rows)}</main>
-    <footer>© Oathbound &nbsp; / &nbsp; <a href="https://oathboundband.com">Band home ↗</a></footer></body></html>`,{status,headers})
+    <footer class="site-footer">
+      <p class="footer-copy">Copyright &copy; 2026 Oathbound - All Rights Reserved</p>
+      <nav class="footer-nav" aria-label="Oathbound links">
+        <a href="https://oathboundband.com">Home</a>
+        <a href="https://oathboundband.com/media">Media</a>
+        <a href="https://oathboundband.com/music">Music</a>
+      </nav>
+      <div class="footer-rule" aria-hidden="true"></div>
+      <p class="footer-tagline">Forged in sound. Bound by oath.</p>
+      <p class="footer-credit">Powered by <a href="https://treasurevalleytechtavern.com/">Treasure Valley Tech Tavern</a></p>
+    </footer></body></html>`,{status,headers})
 }
